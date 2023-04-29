@@ -40,7 +40,7 @@ useDirectionalAirControl = false
 directionalAirControlK = 32
 directionalAirControlForce = 275
 ```
-The `...K` variable leads me to believe this is for a terminal velocity formula $\vec{v}_\mathrm{T}= \frac{m\vec{a}}{k}.$ where ${m}$ = mass, $\vec{a}$ = acceleration vector, and ${k}$ is just a constant based on various physical properties of the object and medium.
+The `...K` variable leads me to believe this is for a terminal velocity formula $\vec{v}_\mathrm{T}= \frac{m\vec{a}}{k}.$ where ${m}$ = mass, $\vec{a}$ = acceleration vector, and ${k}$ is just a constant based on various physical properties of the object and medium. [Reference](https://www.studysmarter.us/explanations/physics/kinematics-physics/air-resistance/#:~:text=Air%20Resistance%20Free%20Body%20Diagram)
 
 So this would probably be used like `rb.AddForce((movementVector * directionalAirControlForce) / directionalAirControlK)`
 
