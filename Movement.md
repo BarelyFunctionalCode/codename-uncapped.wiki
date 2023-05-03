@@ -45,6 +45,19 @@
 ## Apply Skiing force with max acceleration cap ?
 
 ## Apply jetting force with max acceleration cap ?
+I can imagine similar code to this jet jumping. Probably need to add case for being at max speed.
+```cpp
+    F32 zSpeedScale = mVelocity.z;
+
+    if (zSpeedScale <= mDataBlock->jetMaxJumpSpeed)
+    {
+       zSpeedScale = (zSpeedScale <= mDataBlock->jetMinJumpSpeed)? 1:
+       1 - (zSpeedScale - mDataBlock->jetMinJumpSpeed) / (mDataBlock->jetMaxJumpSpeed - mDataBlock->jetMinJumpSpeed);
+
+       F32 impulse = mDataBlock->jetJumpForce / getMass();
+       acc.z += mJumpSurfaceNormal.z * impulse * zSpeedScale;
+    }
+```
 
 ## Apply forces for physics objects (Done in unity physics engine)
 
