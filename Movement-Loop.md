@@ -3,11 +3,11 @@
 
 ## Get movement input direction (Done)
 
-## Apply gravity (Done in unity physics engine)
+## Apply gravity (Done)
 
-## Get ground info (contact points, normal, distance to ground, etc.) (Kinda done)
+## Get ground info (contact points, normal, distance to ground, etc.) (Done)
 
-## Apply running force with max acceleration cap
+## Apply running force with max acceleration cap (Done)
 ```cpp
     if ( pvl )
         pv *= moveSpeed / pvl;
@@ -19,7 +19,7 @@
     acc += runAcc;
 ```
 
-## Apply air control force
+## Apply air control force (Done)
 ```cpp
     VectorF pv;
     pv = moveVec;
