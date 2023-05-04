@@ -3,6 +3,31 @@
 
 ## Get movement input direction (Done)
 
+## Apply horizontal and verticle resistance (Done)
+```cpp
+    if(hvel > mDataBlock->horizResistSpeed)
+    {
+        F32 speedCap = hvel;
+        if(speedCap > mDataBlock->horizMaxSpeed)
+            speedCap = mDataBlock->horizMaxSpeed;
+        speedCap -= mDataBlock->horizResistFactor * TickSec * (speedCap - mDataBlock->horizResistSpeed);
+        F32 scale = speedCap / hvel;
+        mVelocity.x *= scale;
+        mVelocity.y *= scale;
+    }
+    if(mVelocity.z > mDataBlock->upResistSpeed)
+    {
+        if(mVelocity.z > mDataBlock->upMaxSpeed)
+            mVelocity.z = mDataBlock->upMaxSpeed;
+        mVelocity.z -= mDataBlock->upResistFactor * TickSec * (mVelocity.z - mDataBlock->upResistSpeed);
+    }
+```
+
+## Apply drag (Done)
+```cpp
+    mVelocity -= mVelocity * mDrag * TickSec;
+```
+
 ## Apply gravity (Done)
 
 ## Get ground info (contact points, normal, distance to ground, etc.) (Done)
@@ -60,32 +85,3 @@ I can imagine similar code to this jet jumping. Probably need to add case for be
 ```
 
 ## Apply forces for physics objects (Done in unity physics engine)
-
-## Apply horizontal and verticle resistance (Done)
-Maybe move this code to the top and manually apply drag directly after?
-
-DON'T FORGET TO APPLY DELTA TIME
-```cpp
-    if(hvel > mDataBlock->horizResistSpeed)
-    {
-        F32 speedCap = hvel;
-        if(speedCap > mDataBlock->horizMaxSpeed)
-            speedCap = mDataBlock->horizMaxSpeed;
-        speedCap -= mDataBlock->horizResistFactor * TickSec * (speedCap - mDataBlock->horizResistSpeed);
-        F32 scale = speedCap / hvel;
-        mVelocity.x *= scale;
-        mVelocity.y *= scale;
-    }
-    if(mVelocity.z > mDataBlock->upResistSpeed)
-    {
-        if(mVelocity.z > mDataBlock->upMaxSpeed)
-            mVelocity.z = mDataBlock->upMaxSpeed;
-        mVelocity.z -= mDataBlock->upResistFactor * TickSec * (mVelocity.z - mDataBlock->upResistSpeed);
-    }
-```
-
-## Apply drag (Done)
-If done manually
-```cpp
-    mVelocity -= mVelocity * mDrag * TickSec;
-```
