@@ -61,7 +61,7 @@ I can imagine similar code to this jet jumping. Probably need to add case for be
 
 ## Apply forces for physics objects (Done in unity physics engine)
 
-## Apply horizontal and verticle resistance
+## Apply horizontal and verticle resistance (Done)
 Maybe move this code to the top and manually apply drag directly after?
 
 DON'T FORGET TO APPLY DELTA TIME
@@ -84,7 +84,7 @@ DON'T FORGET TO APPLY DELTA TIME
     }
 ```
 
-## Apply drag (Done in unity physics engine)
+## Apply drag (Done)
 If done manually
 ```cpp
     mVelocity -= mVelocity * mDrag * TickSec;
